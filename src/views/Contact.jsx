@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { contactLinks } from "../constants";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => { 
 
@@ -9,7 +9,7 @@ const Contact = () => {
   const [message, setMessage] = useState("");
   
   useEffect(() => {
-    emailjs.init("04EFsw4NcgmFpidRR");
+    emailjs.init(process.env.REACT_APP_EMAILJS_PUBLIC_KEY);
   }, []);
 
   const sendEmail = (event) => {
@@ -61,10 +61,10 @@ const Contact = () => {
         </div>
         <div className="flex justify-between items-center md:items-stretch  flex-col md:flex-row pb-24">
           <div className="w-full md:pr-8">
-            <form id="contact-form">
-              <div class="my-6">
+            <form id="contact-form" onSubmit={sendEmail}>
+              <div className="my-6">
                 <label
-                  for="name"
+                  htmlFor="name"
                   className="block mb-2 text-lg font-medium text-white"
                 >
                   Name
@@ -80,7 +80,7 @@ const Contact = () => {
               </div>
               <div className="mb-4">
                 <label
-                  for="email"
+                  htmlFor="email"
                   className="block mb-2 text-lg font-medium text-white"
                 >
                   Email
@@ -96,7 +96,7 @@ const Contact = () => {
               </div>
               <div className="mb-4">
                 <label
-                  for="message"
+                  htmlFor="message"
                   className="block mb-2 text-lg font-medium text-white"
                 >
                   Message
@@ -116,7 +116,7 @@ const Contact = () => {
                   </a>
                 </div> */}
                 <br></br>
-                <button className="accent-button text-white px-4 py-2 w-40" type="submit" onClick = {sendEmail}>
+                <button className="accent-button text-white px-4 py-2 w-40" type="submit">
                   Submit
                 </button>
               </div>
